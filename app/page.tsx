@@ -12,7 +12,11 @@ export default function Home() {
         full site is on its way.
       </p>
       <div>
-        <Button size="lg" render={<a href="https://github.com/maaaab" />}>
+        <Button
+          size="lg"
+          nativeButton={false}
+          render={<a href="https://github.com/forkidesu" />}
+        >
           GitHub
         </Button>
       </div>
