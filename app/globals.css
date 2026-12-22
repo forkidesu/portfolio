@@ -8,8 +8,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-mono: var(--font-sans);
+  --font-heading: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -128,5 +128,101 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* When a nav link fades the page to a section, leave the navbar out of the fade.
+   It runs its own closing animation, and fading a snapshot of it stretches the text. */
+::view-transition-group(navbar),
+::view-transition-new(navbar) {
+  animation: none;
+}
+::view-transition-old(navbar) {
+  display: none;
+}
+
+/* While you scroll between two sections, their content stays pinned in place and only
+   its brightness changes: the old one dims, then exactly halfway it swaps for the new
+   one, which brightens. So they never show together, and the screen is never empty.
+   Browsers without support just get the pop. */
+@keyframes section-swap {
+  from {
+    opacity: 0;
+  }
+  entry 49.95% {
+    opacity: 0;
+  }
+  entry 50% {
+    opacity: 0.3;
+  }
+  entry 85% {
+    opacity: 1;
+  }
+  exit 15% {
+    opacity: 1;
+  }
+  exit 49.95% {
+    opacity: 0.3;
+  }
+  exit 50% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* Neighbouring sections overlap while pinned, so only the one showing can be clicked. */
+@keyframes section-clicks {
+  from {
+    pointer-events: none;
+  }
+  entry 49.95% {
+    pointer-events: none;
+  }
+  entry 50% {
+    pointer-events: auto;
+  }
+  exit 49.95% {
+    pointer-events: auto;
+  }
+  exit 50% {
+    pointer-events: none;
+  }
+  to {
+    pointer-events: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-swap {
+      display: flow-root;
+      view-timeline: --section;
+      pointer-events: none;
+    }
+    /* Reach 60% of a screen past the section on both ends: that is the room
+       the content has to stay put before it arrives and after it leaves. */
+    .pin-track {
+      margin-block: -60lvh;
+    }
+    .pin-track::before,
+    .pin-outer::after {
+      content: "";
+      display: block;
+      height: 60lvh;
+    }
+    .pin-outer {
+      position: sticky;
+      bottom: 0;
+    }
+    .pin-inner {
+      position: sticky;
+      top: 0;
+      /* Scrolling sets the pace, not the 1ms. Without a duration the build writes 0s,
+         which freezes the animation. */
+      animation:
+        section-swap 1ms linear both,
+        section-clicks 1ms linear both;
+      animation-timeline: --section;
+    }
   }
 }

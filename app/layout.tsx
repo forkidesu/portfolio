@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Onest, Unbounded } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar";
@@ -7,8 +7,9 @@ import { Footer } from "@/components/footer";
 
 
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+// Onest is for reading. Unbounded, wide and round like the nav bubble, is for your name and the headers.
+const onest = Onest({ subsets: ["latin"], variable: "--font-sans" });
+const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: "Osama — Software Developer",
@@ -22,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       // The site is dark-only, so the `dark` class is always on.
-      className={cn("dark h-full scroll-smooth antialiased font-sans", inter.variable, geistMono.variable)}
+      className={cn("dark h-full scroll-smooth antialiased font-sans", onest.variable, unbounded.variable)}
     >
       <body className="min-h-full flex flex-col">
         <Navbar/>
