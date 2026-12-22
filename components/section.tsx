@@ -15,7 +15,11 @@ export function Section({ id, title, children }: SectionProps) {
         <Pop>
           <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-5xl">{title}</h2>
         </Pop>
-        {children}
+        {children && (
+          <Pop delay={120}>
+            <div className="mt-10 max-w-xl text-base text-muted-foreground sm:text-lg">{children}</div>
+          </Pop>
+        )}
       </Pinned>
     </section>
   );

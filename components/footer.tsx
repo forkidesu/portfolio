@@ -5,13 +5,14 @@ async function CurrentYear() {
   return new Date().getFullYear();
 }
 
-// The navbar's twin: a bubble that grows out of the bottom edge instead of the top.
+// The navbar's twin: a bubble that grows out of the bottom edge instead of the top, and always shows.
+// Only the bubble itself takes clicks, so the page beside it still works.
 export function Footer() {
   const link =
     "grid size-10 place-items-center outline-none transition-colors hover:text-muted-foreground focus-visible:text-muted-foreground";
   return (
-    <footer className="flex h-16 items-end justify-center">
-      <div className="flex h-12 items-center gap-3 rounded-t-2xl border border-b-0 bg-card/90 pr-3 pl-6 font-heading text-xs font-semibold">
+    <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center [view-transition-name:footer]">
+      <div className="pointer-events-auto flex h-12 items-center gap-3 rounded-t-2xl border border-b-0 bg-card/90 backdrop-blur pr-3 pl-6 font-heading text-xs font-semibold">
         <p>© <CurrentYear /> Osama</p>
         <div className="flex">
           <a href="https://github.com/forkidesu" aria-label="GitHub" className={link}>

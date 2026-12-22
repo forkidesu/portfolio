@@ -131,13 +131,16 @@
   }
 }
 
-/* When a nav link fades the page to a section, leave the navbar out of the fade.
-   It runs its own closing animation, and fading a snapshot of it stretches the text. */
+/* When a nav link fades the page to a section, leave the navbar and footer
+   out of the fade. The navbar runs its own closing animation, and fading a snapshot of it stretches the text. */
 ::view-transition-group(navbar),
-::view-transition-new(navbar) {
+::view-transition-new(navbar),
+::view-transition-group(footer),
+::view-transition-new(footer) {
   animation: none;
 }
-::view-transition-old(navbar) {
+::view-transition-old(navbar),
+::view-transition-old(footer) {
   display: none;
 }
 
