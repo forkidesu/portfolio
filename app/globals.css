@@ -46,6 +46,22 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-blink: blink 1.06s steps(1, end) infinite;
+  --animate-strip: strip 18s linear infinite;
+}
+
+/* The typing cursor: fully on, then fully off, like in a text editor. */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* The strip holds its cards twice. Moving by one set (half the strip and half a gap) lands on
+   the same picture, so the loop has no seam. */
+@keyframes strip {
+  to {
+    transform: translateX(calc(-50% - 10px));
+  }
 }
 
 :root {
@@ -131,6 +147,16 @@
   }
 }
 
+/* Fades made from tiny pictures. A CSS gradient or mask looks the same, but the first time a browser
+   draws one it can freeze for up to half a second, right in the middle of a scroll. */
+@utility fade-up-dark {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAABACAYAAADbER1AAAAAQElEQVR42tXOuQ2AQAwEwLnlh6P/dkmQERIN4GC0Drwy97QgwRjMxRpsxfGmB2elr7UHe108VUsxBUN90AK/4AIwAQFtpX9c7QAAAABJRU5ErkJggg==") 0 0 / 100% 100% no-repeat;
+}
+/* Fades to the page background on the right. Flip it for the left. */
+@utility fade-to-page {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAABCAYAAABubagXAAAAGUlEQVR42mPk4uJiYGBgYCESs5KgdkiYCQCcZwEf207vKAAAAABJRU5ErkJggg==") 0 0 / 100% 100% no-repeat;
+}
+
 /* When a nav link fades the page to a section, leave the navbar and footer
    out of the fade. The navbar runs its own closing animation, and fading a snapshot of it stretches the text. */
 ::view-transition-group(navbar),
@@ -204,6 +230,71 @@
   }
   to {
     pointer-events: none;
+  }
+}
+/* See warm-up.tsx: draws a section ahead of time, too faint to see. */
+.pin-inner[data-warm-up] {
+  animation: none;
+  opacity: 0.001;
+  pointer-events: none;
+}
+[data-warm-up] .pop-turn {
+  animation: none;
+  will-change: transform, opacity;
+}
+[data-warm-up] .pop-turn > div {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  transition: none;
+}
+[data-warm-up] :is(.fade-up-dark, article, article > div) {
+  transition: none;
+}
+/* The project details slide up, slowly at first. warm-up.tsx plays the paused animations frame by frame. */
+[data-warm-up="resting"] .fade-up-dark {
+  bottom: auto;
+  animation: warm-up-rise 1s ease-in both paused;
+}
+[data-warm-up="arriving"] .pop-turn > div {
+  opacity: 0.5;
+  translate: 0 3.3px;
+  will-change: translate, opacity;
+}
+/* A project card at the side is smaller and a bit faded. On its way to the middle it grows and brightens. */
+[data-warm-up="arriving"] article {
+  transform: translateX(-100%) scale(0.8) !important;
+}
+[data-warm-up="arriving"] article > div {
+  opacity: 0.67 !important;
+}
+[data-warm-up="sliding"] article {
+  animation: warm-up-grow 1s linear both paused;
+}
+[data-warm-up="sliding"] article > div {
+  animation: warm-up-brighten 1s linear both paused;
+}
+@keyframes warm-up-rise {
+  from {
+    top: 100%;
+  }
+  to {
+    top: 0;
+  }
+}
+@keyframes warm-up-grow {
+  from {
+    translate: 20%;
+    scale: 0.8;
+  }
+}
+@keyframes warm-up-brighten {
+  from {
+    opacity: 0.4;
+  }
+  80%,
+  to {
+    opacity: 1;
   }
 }
 @supports (animation-timeline: view()) {

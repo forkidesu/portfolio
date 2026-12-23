@@ -11,12 +11,21 @@ export function Glide() {
     let goingDown = true;
     let timer: number | undefined;
 
-    const onScroll = () => {
-      if (window.scrollY !== lastY) goingDown = window.scrollY > lastY;
-      lastY = window.scrollY;
+    const readDirection = () => {
+      const y = window.scrollY;
+      if (y !== lastY) goingDown = y > lastY;
+      lastY = y;
+    };
+    // Asking where the page is makes the browser stop and work it out, so a few times a second is plenty.
+    let lastRead = 0;
+    const onScroll = (event: Event) => {
+      if (event.timeStamp - lastRead < 100) return;
+      lastRead = event.timeStamp;
+      readDirection();
     };
     const cancel = () => window.clearTimeout(timer);
     const onScrollEnd = () => {
+      readDirection();
       cancel();
       timer = window.setTimeout(() => {
         const screen = window.innerHeight;

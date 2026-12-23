@@ -8,16 +8,16 @@ type SectionProps = {
   children?: ReactNode;
 };
 
-// The title comes in first, then each child takes its turn from top to bottom.
+// A centered section. The title comes in first, then each child takes its turn from top to bottom.
 export function Section({ id, title, children }: SectionProps) {
   const items = Children.toArray(children);
   return (
     <section id={id} tabIndex={-1} className="section-swap outline-none">
-      <Pinned className="min-h-lvh py-24">
-        <Pop>
+      <Pinned className="min-h-lvh pt-20 pb-10 text-center sm:pt-24 sm:pb-10">
+        <Pop centered>
           <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-5xl">{title}</h2>
         </Pop>
-        <div className="mt-10 max-w-xl space-y-8 text-base text-muted-foreground sm:text-lg">
+        <div className="mt-10 space-y-8 text-balance text-base text-muted-foreground sm:text-lg">
           {items.map((item, index) => (
             <Pop key={index} order={(index + 1) / items.length} delay={(index + 1) * 150}>
               {item}
