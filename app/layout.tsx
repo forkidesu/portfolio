@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { Glow } from "@/components/glow";
 
 
 
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("dark h-full scroll-smooth antialiased font-sans", onest.variable, unbounded.variable)}
     >
       <body className="min-h-full flex flex-col">
+        <Glow />
         <Navbar/>
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6">          {children}
         </div>

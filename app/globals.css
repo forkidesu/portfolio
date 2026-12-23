@@ -145,9 +145,8 @@
 }
 
 /* While you scroll between two sections, their content stays pinned in place and only
-   its brightness changes: the old one dims, then exactly halfway it swaps for the new
-   one, which brightens. So they never show together, and the screen is never empty.
-   Browsers without support just get the pop. */
+   its brightness changes. Exactly halfway, the old section swaps for the new one, so they
+   never show together. Browsers without support just get the pop. */
 @keyframes section-swap {
   from {
     opacity: 0;
@@ -156,22 +155,34 @@
     opacity: 0;
   }
   entry 50% {
-    opacity: 0.3;
-  }
-  entry 85% {
-    opacity: 1;
-  }
-  exit 15% {
     opacity: 1;
   }
   exit 49.95% {
-    opacity: 0.3;
+    opacity: 1;
   }
   exit 50% {
     opacity: 0;
   }
   to {
     opacity: 0;
+  }
+}
+/* Inside a section, each piece brightens in turn: --order 0 first, 1 last. Leaving plays the
+   same thing backwards. The first piece only dims to 0.3, so the screen is never empty. */
+@keyframes pop-turn-in {
+  from {
+    opacity: var(--first);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop-turn-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: var(--first);
   }
 }
 /* Neighbouring sections overlap while pinned, so only the one showing can be clicked. */
@@ -226,6 +237,15 @@
         section-swap 1ms linear both,
         section-clicks 1ms linear both;
       animation-timeline: --section;
+    }
+    .pop-turn {
+      animation:
+        pop-turn-in 1ms linear both,
+        pop-turn-out 1ms linear forwards;
+      animation-timeline: --section;
+      animation-range:
+        entry calc(50% + 20% * var(--order)) entry calc(65% + 20% * var(--order)),
+        exit calc(35% - 20% * var(--order)) exit calc(50% - 20% * var(--order));
     }
   }
 }

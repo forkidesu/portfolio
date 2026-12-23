@@ -17,16 +17,12 @@ const tools = [
   { name: "Everyday", text: "Your editor, version control, hosting and design tools." },
 ];
 
-function Entries({ items }: { items: { name: string; text: string }[] }) {
+function Entry({ name, text }: { name: string; text: string }) {
   return (
-    <ul className="space-y-8">
-      {items.map((item) => (
-        <li key={item.name}>
-          <h3 className="font-semibold text-foreground">{item.name}</h3>
-          <p>{item.text}</p>
-        </li>
-      ))}
-    </ul>
+    <>
+      <h3 className="font-semibold text-foreground">{name}</h3>
+      <p>{text}</p>
+    </>
   );
 }
 
@@ -39,7 +35,7 @@ export default function Home() {
       <Pop>
         <h1 className="font-heading text-[clamp(1.75rem,9vw,2.25rem)] font-semibold tracking-tight sm:text-6xl lg:text-7xl">Hi, I&apos;m Osama.</h1>
       </Pop>
-      <Pop delay={120}>
+      <Pop order={1} delay={150}>
       <p className="max-w-xl text-base text-primary sm:text-lg">
           A Full Stack Developer, Vanilla - MERN - Nextjs.
           <span className="block text-muted-foreground opacity-30">(The full site is on its way).</span>      </p>
@@ -49,23 +45,23 @@ export default function Home() {
 
 
       <Section id="projects" title="Projects">
-        <Entries items={projects} />
+        {projects.map((item) => (
+          <Entry key={item.name} {...item} />
+        ))}
       </Section>
       <Section id="tools" title="Tools">
-        <Entries items={tools} />
+        {tools.map((item) => (
+          <Entry key={item.name} {...item} />
+        ))}
       </Section>
       <Section id="about" title="About">
-        <div className="space-y-6">
-          <p>A short intro goes here: who you are, what you study and what kind of work you enjoy most.</p>
-          <p>Then how you got into building software, and what you&apos;re looking for next.</p>
-          <p>End with something personal, like what you do away from the keyboard.</p>
-        </div>
+        <p>A short intro goes here: who you are, what you study and what kind of work you enjoy most.</p>
+        <p>Then how you got into building software, and what you&apos;re looking for next.</p>
+        <p>End with something personal, like what you do away from the keyboard.</p>
       </Section>
       <Section id="contact" title="Contact Me">
-        <div className="space-y-6">
-          <p>A friendly line inviting people to get in touch about a job, a project or just to say hi.</p>
-          <p>Your email address and the best way to reach you go here.</p>
-        </div>
+        <p>A friendly line inviting people to get in touch about a job, a project or just to say hi.</p>
+        <p>Your email address and the best way to reach you go here.</p>
       </Section>
 
 
