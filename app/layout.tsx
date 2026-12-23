@@ -13,7 +13,7 @@ const onest = Onest({ subsets: ["latin"], variable: "--font-sans" });
 const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "Osama — Software Developer",
+  title: "Osama Ahmed | Portfolio",
   description:
     "Portfolio of Osama, a Software Engineer building systems with Node.js and TypeScript.",
 };
